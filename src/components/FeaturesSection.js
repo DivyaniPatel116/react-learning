@@ -59,7 +59,7 @@ const FeaturesSection = () => {
     <Box
       id="features"
       sx={{
-        py: 10,
+        py: { xs: 6, sm: 8, md: 10 },
         backgroundColor: "#ffffff",
       }}
     >
@@ -90,7 +90,7 @@ const FeaturesSection = () => {
           <Typography
             variant="h2"
             sx={{
-              fontSize: "42px",
+              fontSize: { xs: "30px", sm: "36px", md: "42px" },
               fontWeight: 800,
               color: colors.text,
               mb: 2,
@@ -107,7 +107,7 @@ const FeaturesSection = () => {
 
           <Typography
             sx={{
-              fontSize: "17px",
+              fontSize: { xs: "15px", md: "17px" },
               color: colors.secondary,
               maxWidth: "600px",
               mx: "auto",
@@ -126,13 +126,12 @@ const FeaturesSection = () => {
         >
           <Grid container spacing={4}>
             {features.map((feature, index) => (
-              <Grid item xs={4} key={feature.title}>
+              <Grid item xs={12} sm={6} md={4} key={feature.title}>
                 <MotionPaper
                   layout
                   elevation={0}
                   sx={{
-                    p: 4,
-                    minHeight: "230px",
+                    p: { xs: 2.5, sm: 3, md: 4 },
                     borderRadius: "18px",
                     border: "1px solid #E8E2F2",
                     backgroundColor: "#ffffff",
@@ -143,16 +142,18 @@ const FeaturesSection = () => {
                 >
                   <Box
                     sx={{
-                      width: "60px",
-                      height: "60px",
-                      display: "flex",
+                      display: "flex",  
+                      width: { xs: 45, sm: 60 },
+                      height: { xs: 45, sm: 60 },
                       alignItems: "center",
                       justifyContent: "center",
                       borderRadius: "14px",
                       backgroundColor: index === 1 ? colors.light : colors.lavender,
                       color: colors.primary,
                       mb: 3,
-                      "& svg": { fontSize: "32px" },
+                      "& svg": {
+                        fontSize: { xs: 28, sm: 32 },
+                      },
                     }}
                   >
                     {feature.icon}
@@ -160,7 +161,7 @@ const FeaturesSection = () => {
 
                   <Typography
                     sx={{
-                      fontSize: "21px",
+                      fontSize: { xs: "18px", sm: "20px", md: "21px" },
                       fontWeight: 700,
                       color: colors.text,
                       mb: 1.5,

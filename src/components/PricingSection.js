@@ -1,4 +1,13 @@
-import { Box, Container, Typography, Grid, Paper, Button, Stack } from "@mui/material";
+
+import {
+  Box,
+  Container,
+  Typography,
+  Grid,
+  Paper,
+  Button,
+  Stack,
+} from "@mui/material";
 import { useState } from "react";
 import { motion, useAnimation } from "motion/react";
 
@@ -78,7 +87,7 @@ const PricingSection = () => {
     <Box
       id="pricing"
       sx={{
-        py: 10,
+        py: { xs: 6, sm: 8, md: 10 },
         backgroundColor: "#ffffff",
       }}
     >
@@ -92,7 +101,7 @@ const PricingSection = () => {
           <Typography
             sx={{
               color: colors.primary,
-              fontSize: "15px",
+              fontSize: { xs: "15px", md: "17px" },
               fontWeight: 700,
               letterSpacing: "1px",
               textTransform: "uppercase",
@@ -105,35 +114,34 @@ const PricingSection = () => {
           <Typography
             variant="h2"
             sx={{
-              fontSize: "42px",
+              fontSize: { xs: "30px", sm: "36px", md: "42px" },
               fontWeight: 800,
               color: colors.text,
               mb: 2,
             }}
           >
             Simple & Transparent{" "}
-            <Box
-              component="span"
-              sx={{ color: colors.primary }}
-            >
+            <Box component="span" sx={{ color: colors.primary }}>
               Pricing
             </Box>
           </Typography>
 
           <Typography
             sx={{
-              fontSize: "17px",
+              fontSize: { xs: "15px", md: "17px" },
               color: colors.secondary,
               maxWidth: "600px",
               mx: "auto",
               lineHeight: 1.8,
             }}
           >
-            Choose the perfect plan for your needs. Get all the tools you need to manage projects and grow your team's productivity.
+            Choose the perfect plan for your needs. Get all the tools you need
+            to manage projects and grow your team's productivity.
           </Typography>
 
+          {/* Reset and Animate buttons */}
           <Stack
-            direction="row"
+            direction={{ xs: "column", sm: "row" }}
             justifyContent="center"
             spacing={2}
             sx={{ mt: 5 }}
@@ -142,6 +150,7 @@ const PricingSection = () => {
               variant="contained"
               color="secondary"
               onClick={() => controls.start("hidden")}
+              sx={{ width: { xs: "100%", sm: "auto" } }}
             >
               Reset Pricing
             </Button>
@@ -149,16 +158,21 @@ const PricingSection = () => {
             <Button
               variant="contained"
               onClick={() => controls.start("visible")}
+              sx={{ width: { xs: "100%", sm: "auto" } }}
             >
               Animate Pricing
             </Button>
           </Stack>
 
+          {/* Basic and Professional selector */}
           <Stack
             direction="row"
             justifyContent="center"
             spacing={2}
-            sx={{ mt: 5 }}
+            sx={{
+              mt: 5,
+              width: { xs: "100%", sm: "auto" },
+            }}
           >
             <MotionButton
               variant="contained"
@@ -168,12 +182,13 @@ const PricingSection = () => {
                 overflow: "hidden",
                 backgroundColor:
                   activePlan === "Basic" ? "transparent" : "#EDE5F7",
-                color:
-                  activePlan === "Basic" ? "#FFFFFF" : colors.primary,
+                color: activePlan === "Basic" ? "#FFFFFF" : colors.primary,
                 "&:hover": {
                   backgroundColor:
                     activePlan === "Basic" ? "transparent" : "#EDE5F7",
                 },
+                flex: { xs: 1, sm: "0 0 auto" },
+                minWidth: 0,
               }}
             >
               <Box
@@ -195,7 +210,7 @@ const PricingSection = () => {
                     position: "absolute",
                     inset: 0,
                     backgroundColor: colors.primary,
-                    borderRadius: "8px",
+                    borderRadius: "4px",
                     zIndex: 0,
                   }}
                 />
@@ -209,19 +224,17 @@ const PricingSection = () => {
                 position: "relative",
                 overflow: "hidden",
                 backgroundColor:
-                  activePlan === "Professional"
-                    ? "transparent"
-                    : "#EDE5F7",
+                  activePlan === "Professional" ? "transparent" : "#EDE5F7",
                 color:
-                  activePlan === "Professional"
-                    ? "#FFFFFF"
-                    : colors.primary,
+                  activePlan === "Professional" ? "#FFFFFF" : colors.primary,
                 "&:hover": {
                   backgroundColor:
                     activePlan === "Professional"
                       ? "transparent"
                       : "#EDE5F7",
                 },
+                flex: { xs: 1, sm: "0 0 auto" },
+                minWidth: 0,
               }}
             >
               <Box
@@ -243,7 +256,7 @@ const PricingSection = () => {
                     position: "absolute",
                     inset: 0,
                     backgroundColor: colors.primary,
-                    borderRadius: "8px",
+                    borderRadius: "4px",
                     zIndex: 0,
                   }}
                 />
@@ -252,31 +265,44 @@ const PricingSection = () => {
           </Stack>
         </Box>
 
+        {/* Pricing cards */}
         <MotionBox
           animate={controls}
           initial="visible"
           variants={containerVariants}
         >
-          <Grid
-            container
-            spacing={4}
-            justifyContent="center"
-          >
+          <Grid container spacing={4} justifyContent="center">
             {plans.map((plan) => (
-              <Grid item xs={5} key={plan.name}>
+              <Grid item xs={12} sm={6} md={5} key={plan.name}>
                 <MotionPaper
                   variants={cardVariants}
                   elevation={0}
+                  whileHover={{ y: -8 }}
+                  transition={{
+                    type: "spring",
+                    stiffness: 300,
+                    damping: 20,
+                  }}
                   sx={{
                     position: "relative",
-                    p: 4,
+                    p: { xs: 2.5, sm: 3, md: 4 },
+                    minHeight: { xs: "auto", md: "500px" },
                     borderRadius: "20px",
-                    minHeight: "500px",
-                    border: activePlan === plan.name ? `2px solid ${colors.primary}` : "1px solid #E8E2F2",
-                    backgroundColor: plan.recommended ? "#FCF9FF" : "#ffffff",
-                    boxShadow: activePlan === plan.name ? "0 15px 40px rgba(128, 37, 218, 0.12)" : "0 5px 20px rgba(71, 0, 143, 0.04)",
-                    transition: "all 0.3s ease",
-                    "&:hover": { transform: "translateY(-8px)", boxShadow: "0 18px 40px rgba(128, 37, 218, 0.14)", },
+                    border:
+                      activePlan === plan.name
+                        ? `2px solid ${colors.primary}`
+                        : "1px solid #E8E2F2",
+                    backgroundColor: plan.recommended
+                      ? "#FCF9FF"
+                      : "#ffffff",
+                    boxShadow:
+                      activePlan === plan.name
+                        ? "0 15px 40px rgba(128, 37, 218, 0.12)"
+                        : "0 5px 20px rgba(71, 0, 143, 0.04)",
+                    transition: "box-shadow 0.3s ease",
+                    "&:hover": {
+                      boxShadow: "0 18px 40px rgba(128, 37, 218, 0.14)",
+                    },
                   }}
                 >
                   {plan.recommended && (
@@ -284,13 +310,13 @@ const PricingSection = () => {
                       sx={{
                         position: "absolute",
                         top: -15,
-                        right: 25,
+                        right: { xs: 12, sm: 25 },
                         backgroundColor: colors.primary,
                         color: "#ffffff",
-                        px: 2.5,
+                        px: { xs: 1.5, sm: 2.5 },
                         py: 0.8,
                         borderRadius: "20px",
-                        fontSize: "12px",
+                        fontSize: { xs: "10px", sm: "12px" },
                         fontWeight: 700,
                       }}
                     >
@@ -300,7 +326,7 @@ const PricingSection = () => {
 
                   <Typography
                     sx={{
-                      fontSize: "23px",
+                      fontSize: { xs: "20px", md: "23px" },
                       fontWeight: 700,
                       color: colors.text,
                       mb: 1,
@@ -311,7 +337,7 @@ const PricingSection = () => {
 
                   <Typography
                     sx={{
-                      fontSize: "15px",
+                      fontSize: { xs: "14px", md: "15px" },
                       color: colors.secondary,
                       mb: 3,
                     }}
@@ -337,7 +363,7 @@ const PricingSection = () => {
 
                     <Typography
                       sx={{
-                        fontSize: "52px",
+                        fontSize: { xs: "42px", sm: "48px", md: "52px" },
                         fontWeight: 800,
                         color: colors.primary,
                         lineHeight: 1,
@@ -348,7 +374,7 @@ const PricingSection = () => {
 
                     <Typography
                       sx={{
-                        fontSize: "15px",
+                        fontSize: { xs: "14px", md: "15px" },
                         color: colors.secondary,
                       }}
                     >
@@ -365,7 +391,7 @@ const PricingSection = () => {
 
                   <Typography
                     sx={{
-                      fontSize: "15px",
+                      fontSize: { xs: "14px", md: "15px" },
                       fontWeight: 700,
                       color: colors.text,
                       mb: 2.5,
@@ -386,12 +412,13 @@ const PricingSection = () => {
                           sx={{
                             color: colors.primary,
                             fontSize: "20px",
+                            flexShrink: 0,
                           }}
                         />
 
                         <Typography
                           sx={{
-                            fontSize: "15px",
+                            fontSize: { xs: "14px", md: "15px" },
                             color: colors.secondary,
                           }}
                         >
@@ -403,9 +430,7 @@ const PricingSection = () => {
 
                   <Button
                     fullWidth
-                    variant={
-                      plan.recommended ? "contained" : "outlined"
-                    }
+                    variant={plan.recommended ? "contained" : "outlined"}
                   >
                     Choose Plan
                   </Button>

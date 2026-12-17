@@ -47,7 +47,7 @@ const HeroSection = () => {
     <Box
       id="home"
       sx={{
-        py: 12,
+        py: { xs: 8, md: 12 },
         background: `linear-gradient(120deg, #ffffff 0%, ${colors.light} 100%)`,
         overflow: "hidden",
       }}
@@ -56,7 +56,7 @@ const HeroSection = () => {
         <Box
           sx={{
             display: "grid",
-            gridTemplateColumns: "1fr 1fr",
+            gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" },
             alignItems: "center",
             gap: 5,
           }}
@@ -86,10 +86,9 @@ const HeroSection = () => {
             <MotionTypography
               variant="h1"
               sx={{
-                fontSize: "64px",
-                fontWeight: 800,
+                fontSize: { xs: "36px", sm: "48px", md: "64px" },
                 lineHeight: 1.12,
-                letterSpacing: "-2px",
+                letterSpacing: { xs: "-1px", md: "-2px" },
                 color: colors.text,
                 mb: 3,
               }}
@@ -107,7 +106,7 @@ const HeroSection = () => {
 
             <MotionTypography
               sx={{
-                fontSize: "19px",
+                fontSize: { xs: "16px", md: "19px" },
                 lineHeight: 1.8,
                 color: colors.secondary,
                 maxWidth: "520px",
@@ -119,13 +118,18 @@ const HeroSection = () => {
               Plan, collaborate, and track your work with ease. Turn ideas into achievements with Other Technologies, the smarter way to manage projects and empower your team.
             </MotionTypography>
 
-            <Stack direction="row" spacing={2}>
+            <Stack
+              direction={{ xs: "column", sm: "row" }}
+              spacing={2}
+              sx={{ width: { xs: "100%", sm: "auto" } }}
+            >
               <MotionButton
                 variant="contained"
                 endIcon={<ArrowForwardIcon />}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 transition={{ type: "spring", stiffness: 300, damping: 15 }}
+                sx={{ width: { xs: "100%", sm: "auto" } }}
               >
                 Get Started
               </MotionButton>
@@ -137,6 +141,7 @@ const HeroSection = () => {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 transition={{ type: "spring", stiffness: 200, damping: 20 }}
+                sx={{ width: { xs: "100%", sm: "auto" } }}
               >
                 Watch Demo
               </MotionButton>
@@ -149,7 +154,7 @@ const HeroSection = () => {
               display: "flex",
               justifyContent: "center",
               alignItems: "center",
-              minHeight: "440px",
+              minHeight: { xs: 280, md: 440 },
               borderRadius: "24px",
               background: `linear-gradient(135deg, ${colors.light}, ${colors.lavender})`,
               p: 3,

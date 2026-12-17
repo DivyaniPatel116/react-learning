@@ -23,16 +23,16 @@ const Footer = () => {
       component="footer"
       sx={{
         backgroundColor: "#F9F7FF",
-        pt: 7,
-        pb: 3,
+        pt: { xs: 5, sm: 6, md: 7 },
+        pb: { xs: 3, md: 3 },
       }}
     >
       <Container maxWidth="lg">
         <Grid container spacing={4}>
-          <Grid item xs={5}>
+          <Grid item xs={12} sm={12} md={5}>
             <Typography
               sx={{
-                fontSize: "30px",
+                fontSize: { xs: "26px", md: "30px" },
                 fontWeight: 800,
                 color: colors.primary,
                 mb: 2,
@@ -44,7 +44,7 @@ const Footer = () => {
 
             <Typography
               sx={{
-                fontSize: "15px",
+                fontSize: { xs: "14px", md: "15px" },
                 color: colors.secondary,
                 lineHeight: 1.8,
                 maxWidth: "380px",
@@ -54,10 +54,10 @@ const Footer = () => {
             </Typography>
           </Grid>
 
-          <Grid item xs={4}>
+          <Grid item xs={12} sm={6} md={4}>
             <Typography
               sx={{
-                fontSize: "17px",
+                fontSize: { xs: "16px", md: "17px" },
                 fontWeight: 700,
                 color: colors.text,
                 mb: 2.5,
@@ -75,7 +75,7 @@ const Footer = () => {
                   sx={{
                     width: "fit-content",
                     color: colors.secondary,
-                    fontSize: "15px",
+                    fontSize: { xs: "14px", md: "15px" },
                     transition: "color 0.2s ease",
                     "&:hover": {
                       color: colors.primary,
@@ -88,10 +88,10 @@ const Footer = () => {
             </Stack>
           </Grid>
 
-          <Grid item xs={3}>
+          <Grid item xs={12} sm={6} md={3}>
             <Typography
               sx={{
-                fontSize: "17px",
+                fontSize: { xs: "16px", md: "17px" },
                 fontWeight: 700,
                 color: colors.text,
                 mb: 2.5,
@@ -102,7 +102,7 @@ const Footer = () => {
 
             <Typography
               sx={{
-                fontSize: "15px",
+                fontSize: { xs: "14px", md: "15px" },
                 color: colors.secondary,
                 lineHeight: 1.8,
                 mb: 2,
@@ -116,7 +116,7 @@ const Footer = () => {
               underline="none"
               sx={{
                 color: colors.primary,
-                fontSize: "15px",
+                fontSize: { xs: "14px", md: "15px" },
                 fontWeight: 700,
                 "&:hover": {
                   color: colors.dark,
@@ -130,19 +130,21 @@ const Footer = () => {
 
         <Divider
           sx={{
-            my: 5,
+            my: { xs: 3, sm: 4, md: 5 },
             borderColor: "#E0C2FF",
           }}
         />
 
         <Stack
-          direction="row"
+          direction={{ xs: "column", sm: "row" }}
+          spacing={2}
+          textAlign={{ xs: "center", sm: "left" }}
           justifyContent="space-between"
           alignItems="center"
         >
           <Typography
             sx={{
-              fontSize: "14px",
+              fontSize: { xs: "12px", md: "14px" },
               color: colors.secondary,
             }}
           >
@@ -151,7 +153,7 @@ const Footer = () => {
 
           <Typography
             sx={{
-              fontSize: "14px",
+              fontSize: { xs: "12px", md: "14px" },
               color: colors.secondary,
             }}
           >

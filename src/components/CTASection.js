@@ -1,7 +1,7 @@
 import { Box, Container, Typography, Button } from "@mui/material";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
-import { motion, scale } from "motion/react";
+import { motion } from "motion/react";
 
 const MotionBox = motion.create(Box);
 const MotionTypography = motion.create(Typography);
@@ -57,8 +57,8 @@ const CTASection = () => {
             position: "relative",
             overflow: "hidden",
             textAlign: "center",
-            py: 8,
-            px: 6,
+            py: { xs: 5, sm: 6, md: 8 },
+            px: { xs: 2.5, sm: 4, md: 6 },
             borderRadius: "24px",
             background: `linear-gradient(120deg, ${colors.dark}, ${colors.primary})`,
           }}
@@ -105,7 +105,9 @@ const CTASection = () => {
             }}
           />
 
-          <MotionBox sx={{ position: "relative", zIndex: 1 }}>
+          <MotionBox
+            sx={{ position: "relative", zIndex: 1 }}
+          >
             <MotionIcon
               variants={itemVariants}
               sx={{
@@ -118,7 +120,7 @@ const CTASection = () => {
             <MotionTypography
               variants={itemVariants}
               sx={{
-                fontSize: "42px",
+                fontSize: { xs: "28px", sm: "36px", md: "42px" },
                 fontWeight: 800,
                 color: "#ffffff",
                 mb: 2,
@@ -130,7 +132,7 @@ const CTASection = () => {
             <MotionTypography
               variants={itemVariants}
               sx={{
-                fontSize: "17px",
+                fontSize: { xs: "15px", sm: "16px", md: "17px" },
                 color: colors.light,
                 maxWidth: "600px",
                 mx: "auto",
@@ -152,8 +154,8 @@ const CTASection = () => {
                   bgcolor: colors.light,
                 },
               }}
-              whileHover = {{ scale: 1.05 }}
-              whileTap = {{ scale: 0.95 }}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
             >
               Get Started
             </MotionButton>

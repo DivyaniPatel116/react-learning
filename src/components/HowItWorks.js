@@ -46,7 +46,7 @@ const HowItWorks = () => {
     <Box
       id="how-it-works"
       sx={{
-        py: 10,
+        py: { xs: 6, sm: 8, md: 10 },
         backgroundColor: "#F9F7FF",
       }}
     >
@@ -74,7 +74,7 @@ const HowItWorks = () => {
           <Typography
             variant="h2"
             sx={{
-              fontSize: "42px",
+              fontSize: { xs: "30px", sm: "36px", md: "42px" },
               fontWeight: 800,
               color: colors.text,
               mb: 2,
@@ -91,7 +91,7 @@ const HowItWorks = () => {
 
           <Typography
             sx={{
-              fontSize: "17px",
+              fontSize: { xs: "15px", md: "17px" },
               color: colors.secondary,
               maxWidth: "600px",
               mx: "auto",
@@ -100,7 +100,12 @@ const HowItWorks = () => {
           >
             Managing your projects has never been easier. Follow these simple steps to get your team working together.
           </Typography>
-          <Stack direction="row" justifyContent="center" spacing={2} sx={{ mt: 5 }}>
+          <Stack
+            direction={{ xs: "column", sm: "row" }}
+            justifyContent="center"
+            spacing={2}
+            sx={{ mt: 5 }}
+          >
             <Button
               variant="contained"
               color="secondary"
@@ -112,6 +117,7 @@ const HowItWorks = () => {
                   transition: { duration: 0.5 },
                 })
               }
+              sx={{ width: { xs: "100%", sm: "auto" } }}
             >
               Reset Steps
             </Button>
@@ -125,6 +131,7 @@ const HowItWorks = () => {
                   transition: { duration: 0.5 },
                 })
               }
+              sx={{ width: { xs: "100%", sm: "auto" } }}
             >
               Animate Steps
             </Button>
@@ -134,13 +141,13 @@ const HowItWorks = () => {
         <div>
           <Grid container spacing={4}>
             {steps.map((step, index) => (
-              <Grid item xs={4} key={step.number}>
+              <Grid item xs={12} sm={6} md={4} key={step.number}>
                 <MotionPaper
                   elevation={0}
                   sx={{
                     position: "relative",
-                    p: 4,
-                    minHeight: "280px",
+                    p: { xs: 2.5, sm: 3, md: 4 },
+                    minHeight: { xs: "auto", md: "280px" },
                     borderRadius: "18px",
                     border: "1px solid #E8E2F2",
                     backgroundColor: "#ffffff",
@@ -169,8 +176,8 @@ const HowItWorks = () => {
 
                   <Box
                     sx={{
-                      width: "65px",
-                      height: "65px",
+                      width: { xs: 50, sm: 65 },
+                      height: { xs: 50, sm: 65 },
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
@@ -179,7 +186,7 @@ const HowItWorks = () => {
                       color: colors.primary,
                       mb: 3,
                       "& svg": {
-                        fontSize: "34px",
+                        fontSize: { xs: 28, sm: 34 },
                       },
                     }}
                   >
